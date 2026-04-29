@@ -1,0 +1,30 @@
+server.port: 8080
+#设置上下文路径，访问时地址需要加/api
+server.servlet.context-path: /api
+
+#用于文件存放位置，这里为了方便整理，直接用本地的路径，以后演示需要移植别的时候，用D:\aliyun_workspace\total_project即可(不使用阿里云，弃用)
+BASE_LOCATION: D:\CodeDevelopment\Project\JavaProject\IdeaProject\GraduationProject2025\total_project\aliyun_workspace\total_project
+#前端项目，静态资源路径
+BASE_LOCATION_VUE: D:\CodeDevelopment\Project\JavaProject\IdeaProject\GraduationProject2025\total_project\web\src
+
+DB_NAME: total_project
+
+spring:
+  #数据库配置信息（别忘了在需要的本地或服务器的MySQL创建对应的数据库）
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/total_project?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 1234
+
+File:
+  uploadPath: ${BASE_LOCATION}\server\upload
+File_VUE:
+  uploadPath: ${BASE_LOCATION_VUE}
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+deep-seek:
+  token: sk-161e1848bbc34dbbaa74d08ebc33eb34
+  url: https://api.deepseek.com/chat/completions
